@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Chatbot - Axera API Backend</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Chatbot Demo with Axera API Backend</h1>
+            <p>Flask Version - More Flexible & Customizable</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Chat Area -->
+            <div class="chat-section">
+                <div class="system-prompt-area">
+                    <label for="systemPrompt">System Prompt:</label>
+                    <textarea id="systemPrompt" placeholder="Optional system prompt" rows="3">You are Qwen, created by Alibaba Cloud. You are a helpful assistant.</textarea>
+                    <button id="resetBtn" class="btn btn-reset">🔄 Reset Chat</button>
+                </div>
+
+                <div class="chatbox" id="chatbox">
+                    <div class="chat-message welcome">
+                        <p>Welcome! Start chatting with the AI assistant.</p>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <input type="text" id="userInput" placeholder="Type your message here..." />
+                    <button id="sendBtn" class="btn btn-send">➡️ Send</button>
+                    <button id="stopBtn" class="btn btn-stop" disabled>🛑 Stop</button>
+                </div>
+            </div>
+
+            <!-- Settings Sidebar -->
+            <div class="settings-section">
+                <h3>⚙️ Settings</h3>
+                
+                <div class="slider-group">
+                    <label for="temperature">Temperature</label>
+                    <input type="range" id="temperature" min="0" max="1" step="0.01" value="0.7" />
+                    <span id="tempValue">0.7</span>
+                </div>
+
+                <div class="slider-group">
+                    <label for="repPenalty">Repetition Penalty</label>
+                    <input type="range" id="repPenalty" min="1" max="2" step="0.01" value="1.0" />
+                    <span id="repValue">1.0</span>
+                </div>
+
+                <div class="slider-group">
+                    <label for="topP">Top-p Sampling</label>
+                    <input type="range" id="topP" min="0" max="1" step="0.01" value="0.9" />
+                    <span id="tpValue">0.9</span>
+                </div>
+
+                <div class="slider-group">
+                    <label for="topK">Top-k Sampling</label>
+                    <input type="range" id="topK" min="0" max="100" step="1" value="40" />
+                    <span id="tkValue">40</span>
+                </div>
+
+                <div class="status-info">
+                    <p><strong>Session ID:</strong></p>
+                    <p id="sessionId" class="session-id">Loading...</p>
+                    <button id="copySessionBtn" class="btn btn-small">📋 Copy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
